@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OfficeSync — Smart Workplace Platform</title>
+  <meta name="description"
+    content="OfficeSync: A multi-actor workplace service platform for IT ticketing, inventory management, and supply dispatch." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div id="toast-container"></div>
+
+  <!-- ========================================================== -->
+  <!--                   AUTH: SIGN IN                            -->
+  <!-- ========================================================== -->
+  <section id="page-signin" class="page auth-page">
+    <div class="auth-bg">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+    </div>
+    <div class="auth-card animate-in">
+      <div class="auth-brand">
+        <span class="brand-icon-lg">⚡</span>
+        <h1>Office<span class="accent">Sync</span></h1>
+        <p class="auth-subtitle">Welcome back! Sign in to your workspace.</p>
+      </div>
+      <form id="signin-form" autocomplete="off">
+        <div class="form-group floating">
+          <input type="email" id="signin-email" required placeholder=" " />
+          <label for="signin-email">Email Address</label>
+        </div>
+        <div class="form-group floating">
+          <input type="password" id="signin-password" required placeholder=" " />
+          <label for="signin-password">Password</label>
+        </div>
+        <div id="signin-error" class="auth-error"></div>
+        <button type="submit" class="btn btn-primary full-w btn-lg">
+          <span>Sign In</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="#signup" id="go-signup">Create one</a></p>
+    </div>
+  </section>
+
+  <!-- ========================================================== -->
+  <!--                   AUTH: SIGN UP                            -->
+  <!-- ========================================================== -->
+  <section id="page-signup" class="page auth-page">
+    <div class="auth-bg">
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+    </div>
+    <div class="auth-card animate-in">
+      <div class="auth-brand">
+        <span class="brand-icon-lg">⚡</span>
+        <h1>Office<span class="accent">Sync</span></h1>
+        <p class="auth-subtitle">Create your account and start collaborating.</p>
+      </div>
+      <form id="signup-form" autocomplete="off">
+        <div class="form-group floating">
+          <input type="text" id="signup-name" required placeholder=" " />
+          <label for="signup-name">Full Name</label>
+        </div>
+        <div class="form-group floating">
+          <input type="email" id="signup-email" required placeholder=" " />
+          <label for="signup-email">Email Address</label>
+        </div>
+        <div class="form-group floating">
+          <input type="password" id="signup-password" required placeholder=" " minlength="4" />
+          <label for="signup-password">Password</label>
+        </div>
+        <!-- Custom Role Dropdown -->
+        <div class="form-group">
+          <label class="dropdown-label">Select Your Role</label>
+          <div class="custom-select" id="signup-role-select" data-value="employee">
+            <div class="custom-select-trigger">
+              <span class="custom-select-value">👤 Employee</span>
+              <span class="custom-select-arrow">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </div>
+            <div class="custom-select-options">
+              <div class="custom-select-option selected" data-value="employee"><span>👤</span> Employee</div>
+              <div class="custom-select-option" data-value="technician"><span>🔧</span> Technician</div>
+              <div class="custom-select-option" data-value="supplier"><span>📦</span> Supplier</div>
+            </div>
+          </div>
+        </div>
+        <div id="signup-error" class="auth-error"></div>
+        <button type="submit" class="btn btn-primary full-w btn-lg">
+          <span>Create Account</span>
+          <span class="btn-arrow">→</span>
+        </button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="#signin" id="go-signin">Sign in</a></p>
+    </div>
+  </section>
+
+  <!-- ========================================================== -->
+  <!--                   DASHBOARD (Post-Auth)                    -->
+  <!-- ========================================================== -->
+  <section id="page-dashboard" class="page">
+
+    <!-- ===== TOP NAV ===== -->
+    <nav id="top-nav">
+      <div class="nav-brand">
+        <span class="brand-icon">⚡</span>
+        <span class="brand-text">Office<span class="accent">Sync</span></span>
+      </div>
+      <div class="nav-center">
+        <div class="role-badge-display">
+          <span class="role-label">Role</span>
+          <span class="role-badge-pill" id="role-badge-pill">👤 Employee</span>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="notif-btn" title="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="notif-badge" id="notif-badge">0</span>
+        </button>
+        <span class="live-badge" id="live-badge">● Live</span>
+        <span class="time-display" id="time-display"></span>
+        <div class="user-menu" id="user-menu">
+          <div class="user-avatar" id="user-avatar">A</div>
+          <div class="user-menu-dropdown" id="user-dropdown">
+            <div class="user-menu-header" id="user-menu-header">
+              <strong id="user-menu-name">User</strong>
+              <span id="user-menu-role">Employee</span>
+            </div>
+            <div class="user-menu-divider"></div>
+            <button class="user-menu-item" id="logout-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              Sign Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Notification Panel -->
+    <div class="notif-panel" id="notif-panel">
+      <div class="notif-panel-header">
+        <h3>Notifications</h3>
+        <button class="btn btn-sm btn-secondary" id="clear-notifs">Clear All</button>
+      </div>
+      <div class="notif-list" id="notif-list"></div>
+    </div>
+
+    <!-- ========================================================== -->
+    <!--                   EMPLOYEE DASHBOARD                       -->
+    <!-- ========================================================== -->
+    <main id="employee-dashboard" class="dashboard active">
+      <header class="dash-header">
+        <div>
+          <p class="greeting" id="employee-greeting">Good evening</p>
+          <h1>Employee Portal</h1>
+          <p class="subtitle">Submit tickets, run diagnostics &amp; request supplies</p>
+        </div>
+        <div class="stats-bar" id="employee-stats"></div>
+      </header>
+
+      <div class="dash-grid three-col">
+        <!-- ── Submit Ticket ── -->
+        <section class="card stagger-in" id="submit-ticket-card">
+          <div class="card-header">
+            <span class="card-icon">🎫</span>
+            <h2>Submit a Ticket</h2>
+          </div>
+          <form id="ticket-form" autocomplete="off">
+            <div class="form-group floating">
+              <input type="text" id="emp-name" required placeholder=" " />
+              <label for="emp-name">Your Name</label>
+            </div>
+            <div class="form-group floating">
+              <textarea id="emp-issue" rows="3" required placeholder=" "></textarea>
+              <label for="emp-issue">Describe the Issue</label>
+            </div>
+            <!-- Custom Dropdown for Priority -->
+            <div class="form-group">
+              <label class="dropdown-label">Priority</label>
+              <div class="custom-select" id="priority-select" data-value="Medium">
+                <div class="custom-select-trigger">
+                  <span class="custom-select-value">🔵 Medium</span>
+                  <span class="custom-select-arrow">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                      <path d="M3 5L6 8L9 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="custom-select-options">
+                  <div class="custom-select-option" data-value="Low"><span>🟢</span> Low</div>
+                  <div class="custom-select-option selected" data-value="Medium"><span>🔵</span> Medium</div>
+                  <div class="custom-select-option" data-value="High"><span>🟠</span> High</div>
+                  <div class="custom-select-option" data-value="Critical"><span>🔴</span> Critical</div>
+                </div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary full-w">
+              <span>Submit Ticket</span>
+              <span class="btn-arrow">→</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- ── Diagnostic Assistant ── -->
+        <section class="card stagger-in" id="diagnostic-card">
+          <div class="card-header">
+            <span class="card-icon">🩺</span>
+            <h2>Diagnostic Assistant</h2>
+          </div>
+          <p class="card-desc">Run a quick triage before submitting a ticket to narrow down the issue category and
+            urgency.</p>
+          <button class="btn btn-secondary full-w" id="open-diagnostic-btn">
+            <span>Start Diagnostic</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </section>
+
+        <!-- ── Request Supplies ── -->
+        <section class="card card-wide stagger-in" id="inventory-card">
+          <div class="card-header">
+            <span class="card-icon">📦</span>
+            <h2>Request Supplies</h2>
+          </div>
+          <div class="inventory-grid" id="inventory-list"></div>
+        </section>
+      </div>
+
+      <!-- Activity Feed + Tickets -->
+      <div class="dash-grid two-col" style="margin-top:1.5rem">
+        <!-- Activity Feed -->
+        <section class="card stagger-in" id="activity-feed-card">
+          <div class="card-header">
+            <span class="card-icon">📡</span>
+            <h2>Activity Feed</h2>
+          </div>
+          <div class="activity-feed" id="activity-feed"></div>
+        </section>
+
+        <!-- My Tickets -->
+        <section class="card stagger-in" id="employee-tickets-card">
+          <div class="card-header">
+            <span class="card-icon">📝</span>
+            <h2>My Tickets</h2>
+          </div>
+          <div class="table-wrap">
+            <table id="employee-tickets-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Issue</th>
+                  <th>Priority</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ========================================================== -->
+    <!--                  TECHNICIAN DASHBOARD                      -->
+    <!-- ========================================================== -->
+    <main id="technician-dashboard" class="dashboard">
+      <header class="dash-header">
+        <div>
+          <p class="greeting" id="tech-greeting">Good evening</p>
+          <h1>Technician Console</h1>
+          <p class="subtitle">Manage &amp; resolve service tickets</p>
+        </div>
+        <div class="stats-bar" id="tech-stats"></div>
+      </header>
+
+      <div class="kanban" id="kanban-board">
+        <div class="kanban-col" data-status="Pending">
+          <div class="kanban-col-header pending">
+            <span class="status-dot"></span>
+            <h3>Pending</h3>
+            <span class="count" id="count-pending">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-pending"></div>
+        </div>
+        <div class="kanban-col" data-status="In Progress">
+          <div class="kanban-col-header in-progress">
+            <span class="status-dot"></span>
+            <h3>In Progress</h3>
+            <span class="count" id="count-inprogress">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-inprogress"></div>
+        </div>
+        <div class="kanban-col" data-status="Completed">
+          <div class="kanban-col-header completed">
+            <span class="status-dot"></span>
+            <h3>Completed</h3>
+            <span class="count" id="count-completed">0</span>
+          </div>
+          <div class="kanban-cards" id="kanban-completed"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ========================================================== -->
+    <!--                   SUPPLIER DASHBOARD                       -->
+    <!-- ========================================================== -->
+    <main id="supplier-dashboard" class="dashboard">
+      <header class="dash-header">
+        <div>
+          <p class="greeting" id="supplier-greeting">Good evening</p>
+          <h1>Supplier Hub</h1>
+          <p class="subtitle">Review &amp; dispatch supply orders</p>
+        </div>
+        <div class="stats-bar" id="supplier-stats"></div>
+      </header>
+
+      <section class="card stagger-in">
+        <div class="card-header">
+          <span class="card-icon">📋</span>
+          <h2>Order Queue</h2>
+        </div>
+        <div class="table-wrap">
+          <table id="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Item</th>
+                <th>Requested By</th>
+                <th>Qty</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+  </section><!-- /page-dashboard -->
+
+  <!-- ===== DIAGNOSTIC MODAL ===== -->
+  <div class="modal-overlay" id="diagnostic-modal">
+    <div class="modal">
+      <button class="modal-close" id="close-diagnostic">&times;</button>
+      <div class="modal-header">
+        <span class="modal-icon">🩺</span>
+        <h2>Diagnostic Assistant</h2>
+      </div>
+      <div class="modal-body" id="diagnostic-body"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
